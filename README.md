@@ -6,11 +6,9 @@ The quickest way to deploy your own blog! It's an example application that uses 
 [https://cms.rapdv.com](https://cms.rapdv.com)  
 
 ## Requirements
-- PHP 8.1 or newer, with extensions: `curl`, `dom`, `fileinfo`, `gd` (with WebP), `mbstring`, `pdo_mysql`
+- PHP 8.4 or newer, with extensions: `curl`, `dom`, `fileinfo`, `gd` (with WebP), `mbstring`, `pdo_mysql`
 - [Composer](https://getcomposer.org)
 - MariaDB
-
-PHP 8.2 or newer is recommended. PHP 8.1 is no longer supported by its developers, and newer versions of the database library need PHP 8.2.
 
 ## Before running it
 - Install RapDv submodule: `git submodule update --init --recursive`
@@ -57,15 +55,17 @@ php rapdv test                   Runs tests with PHPUnit
 ## Application structure
 - `server/App.php` - The starting point of the server, where you can see the whole app: pages, layout, models, roles and tasks
 - `client/App.js` - The starting point of the client, where you can see logic of all pages
-- `server` - Back-end code: pages in `server/pages`, models in `server/entities` and PHP templates in `server/views`
+- `server` - Back-end code: pages in `server/pages`, each with its HTML in its own methods, and models in `server/entities`
+- `server/pages/base` - Layout of all pages and the error page
 - `client` - Front-end code: plain JavaScript modules and CSS, loaded by the browser without building
 - `migrations` - SQL migrations of the database
 - `public/index.php` - Handles all HTTP requests
 - `submodules/rapdv` - RapDv framework
 
 ### Coding style
-- Every file needs to have name in PascalCase and be a class
-- All code should be written in an object-oriented way, and all functions should be methods of a class
+- Every file needs to have name in PascalCase and be a class. UI components are the exception: each one is a function with the name of its file.
+- All code should be written in an object-oriented way, and all functions should be methods of a class, except UI components
+- Write the HTML of a page in its own methods, next to its logic. Don't separate views from pages.
 - Don't use variables with single letter names, except for loop counters. Use descriptive names for variables and functions.
 - Don't use magic numbers, use constants with descriptive names instead.
 

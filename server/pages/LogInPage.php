@@ -11,6 +11,7 @@ use RapDv\Cloudflare\Turnslide\CloudflareTurnstileServer;
 use RapDv\Database\User;
 use RapDv\Database\UserRole;
 use RapDv\Form\Form;
+use RapDv\Html\Html;
 use RapDv\Mailer\Mailer;
 use RapDv\RapDvApp;
 use RapDv\Server\FlashType;
@@ -18,11 +19,29 @@ use RapDv\Server\Request;
 use RapDv\Server\Response;
 use RapDv\System\Env;
 use RapDv\Text\TextUtils;
-use RapDv\View\View;
+
+use function RapDv\Ui\{Input, Link, PageId, SubmitForm};
 
 class LogInPage {
   public static function render(Request $req): string {
-    return View::render("login/LogIn", ["req" => $req, "turnstileSiteKey" => Env::get("CLOUDFLARE_TURNSLIDE_KEY_CLIENT", "")]);
+    $turnstileSiteKey = Env::get("CLOUDFLARE_TURNSLIDE_KEY_CLIENT", "");
+
+    ob_start() ?>
+    <div class="login-card">
+      <?= PageId("login") ?>
+      <h1 class="login-title">Welcome</h1>
+      <p class="login-subtitle">No account needed. Just enter your email to get started.</p>
+      <?= SubmitForm(submitBtnClass: "btn-primary w-100", submitBtnIcon: "bi-arrow-right", submitText: "Continue", children: [
+        Input(name: "email", type: "email", req: $req, required: true),
+        "<div id=\"cloudFlareTurnslide\" class=\"mb-3\" style=\"overflow: hidden\" data-sitekey=\"" . Html::e($turnstileSiteKey) . "\"></div>"
+      ]) ?>
+      <div class="login-divider"><span>or</span></div>
+      <?= Link(href: "/log-in/google", label: "Continue with Google", icon: "bi-google", class: "btn btn-outline-secondary w-100 noPjax") ?>
+      <p class="login-terms">
+        By logging in, you accept our <a href="/terms" target="_blank">terms and conditions</a> and <a href="/privacy" target="_blank">privacy policy</a>.
+      </p>
+    </div>
+    <?php return ob_get_clean();
   }
 
   public static function login(Request $req, Response $res, RapDvApp $app, Mailer $mailer): ?string {

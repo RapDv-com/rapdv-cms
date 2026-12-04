@@ -8,10 +8,12 @@ use App\Entities\Post;
 use Illuminate\Support\Carbon;
 use RapDv\Form\Form;
 use RapDv\Network\HttpStatus;
+use RapDv\ReqType;
 use RapDv\Server\FlashType;
 use RapDv\Server\Request;
 use RapDv\Server\Response;
-use RapDv\View\View;
+
+use function RapDv\Ui\{Input, PageId, SubmitForm, Textarea};
 
 class EditPostPage {
   private const DATE_FORMAT = "Y-m-d";
@@ -24,12 +26,34 @@ class EditPostPage {
       return self::MISSING_POST;
     }
 
-    return View::render("admin/EditPost", [
-      "req" => $req,
-      "isNew" => $edited->isNew,
-      "post" => $edited->entry,
-      "publishedDate" => ($edited->entry->publishedDate ?? Carbon::now())->format(self::DATE_FORMAT)
-    ]);
+    $isNew = $edited->isNew;
+    $post = $edited->entry;
+    $publishedDate = ($post->publishedDate ?? Carbon::now())->format(self::DATE_FORMAT);
+
+    ob_start() ?>
+    <?= PageId("edit-post") ?>
+    <div class="edit-post-page">
+      <div class="edit-post-header">
+        <h1 class="edit-post-title"><?= $isNew ? "Publish Article" : "Edit Article" ?></h1>
+        <?php if (!$isNew): ?>
+        <?= SubmitForm(
+          method: ReqType::Delete,
+          name: "delete",
+          submitText: "Delete",
+          submitBtnClass: "btn-outline-danger",
+          attributes: ["class" => "needs-validation pjax m-0"],
+          children: [Input(name: "id", type: "hidden", value: $post->id, required: true)]
+        ) ?>
+        <?php endif ?>
+      </div>
+      <?= SubmitForm(name: "edit", submitText: $isNew ? "Publish" : "Save changes", showActionInFixedPanel: true, class: "w-100", children: [
+        Input(name: "title", value: $post->title, req: $req, required: true),
+        Input(name: "publishedDate", type: "date", value: $publishedDate, req: $req, required: true),
+        Textarea(name: "description", id: "description", value: $post->description, req: $req, required: true),
+        Textarea(name: "content", id: "content", value: $post->content, req: $req, required: true)
+      ]) ?>
+    </div>
+    <?php return ob_get_clean();
   }
 
   public static function save(Request $req, Response $res): ?string {

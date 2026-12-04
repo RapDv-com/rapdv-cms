@@ -9,6 +9,8 @@ use App\Entities\Comment;
 use App\Entities\Post;
 use App\Pages\Admin\EditPostPage;
 use App\Pages\Admin\UsersPage;
+use App\Pages\Base\ViewError;
+use App\Pages\Base\ViewLayout;
 use App\Pages\LogInPage;
 use App\Pages\PagePrivacy;
 use App\Pages\PageTerms;
@@ -27,13 +29,12 @@ use RapDv\ReqType;
 use RapDv\Role;
 use RapDv\Server\Request;
 use RapDv\Server\Response;
-use RapDv\View\View;
 
 /**
  * The whole app at a glance: basic info, database, models, pages, layout, errors, roles and recurring tasks
  */
 class App extends RapDvApp {
-  private const WRITER = "Writer";
+  public const WRITER = "Writer";
 
   public function getBasicInfo(): AppBasicInfo {
     return new AppBasicInfo(
@@ -106,24 +107,23 @@ class App extends RapDvApp {
     string $clientFilesId,
     mixed $otherOptions = null
   ): string {
-    return View::render("base/Layout", [
-      "req" => $req,
-      "appName" => $this->getBasicInfo()->name,
-      "title" => $title,
-      "description" => $description,
-      "canonicalUrl" => $canonicalUrl,
-      "disableIndexing" => $disableIndexing,
-      "content" => $content,
-      "clientFilesId" => $clientFilesId,
-      "photoSrc" => $req->user?->getPhotoSrc()
-    ]);
+    return ViewLayout::render(
+      req: $req,
+      appName: $this->getBasicInfo()->name,
+      title: $title,
+      description: $description,
+      canonicalUrl: $canonicalUrl,
+      disableIndexing: $disableIndexing,
+      content: $content,
+      clientFilesId: $clientFilesId
+    );
   }
 
   public function getErrorView(\Throwable $error): ErrorView {
     return new ErrorView(
       title: "Error | RapDv CMS",
       description: "Something went wrong",
-      content: View::render("base/Error", ["error" => $error, "showDetails" => !self::isProduction()])
+      content: ViewError::render($error, showDetails: !self::isProduction())
     );
   }
 

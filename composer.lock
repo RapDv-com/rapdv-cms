@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "99f8403522821e8aa4a00a2b07594993",
+    "content-hash": "07071a0daa4818acac70452db53ad57d",
     "packages": [
         {
             "name": "brick/math",
@@ -1909,7 +1909,7 @@
             "dist": {
                 "type": "path",
                 "url": "submodules/rapdv",
-                "reference": "ffbb8e075afca66fc827be4231b4f474dae9697d"
+                "reference": "36de0ac34bcc5577a4843399accdecfd2254d55c"
             },
             "require": {
                 "ext-curl": "*",
@@ -1921,7 +1921,7 @@
                 "illuminate/database": "^10.0 || ^11.0 || ^12.0",
                 "illuminate/events": "^10.0 || ^11.0 || ^12.0",
                 "league/oauth2-google": "^4.0",
-                "php": ">=8.1",
+                "php": ">=8.4",
                 "phpmailer/phpmailer": "^7.4"
             },
             "suggest": {
@@ -1930,6 +1930,29 @@
                 "ext-imagick": "Renders app icons from client/assets/favicon.svg"
             },
             "type": "library",
+            "autoload": {
+                "files": [
+                    "server/ui/ButtonAjax.php",
+                    "server/ui/ClientLibraries.php",
+                    "server/ui/CsrfField.php",
+                    "server/ui/FlashMessages.php",
+                    "server/ui/Footer.php",
+                    "server/ui/InlineIcon.php",
+                    "server/ui/Input.php",
+                    "server/ui/InvalidFeedback.php",
+                    "server/ui/Link.php",
+                    "server/ui/ListTable.php",
+                    "server/ui/Nav.php",
+                    "server/ui/NavDropdown.php",
+                    "server/ui/NavDropdownItem.php",
+                    "server/ui/NavLink.php",
+                    "server/ui/PageId.php",
+                    "server/ui/Pagination.php",
+                    "server/ui/Select.php",
+                    "server/ui/SubmitForm.php",
+                    "server/ui/Textarea.php"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -4626,8 +4649,11 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.1"
+        "php": ">=8.4"
     },
     "platform-dev": {},
+    "platform-overrides": {
+        "php": "8.4.1"
+    },
     "plugin-api-version": "2.11.0"
 }
