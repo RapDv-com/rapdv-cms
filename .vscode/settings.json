@@ -1,17 +1,15 @@
 {
   "search.exclude": {
-    "**/node_modules": true,
-    "**/.parcel-cache": true,
-    "**/dist": true,
-    "**/build": true,
-    "package-lock.json": true
+    "**/vendor": true,
+    "**/.phpunit.cache": true,
+    "**/client/libs": true,
+    "**/composer.lock": true
   },
   "files.exclude": {
-    "**/node_modules": true,
-    "**/.parcel-cache": true
+    "**/.phpunit.cache": true
   },
   "files.watcherExclude": {
-    "**/node_modules/**": true,
-    "**/.parcel-cache/**": true
+    "**/vendor/**": true,
+    "**/.phpunit.cache/**": true
   }
 }

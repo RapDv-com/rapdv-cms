@@ -1,0 +1,32 @@
+{
+  "name": "rapdv/rapdv-cms",
+  "description": "RapDv - Rapid Development Framework - CMS App",
+  "version": "2.0.0",
+  "type": "project",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Konrad Gadzinowski",
+      "email": "konrad@digitaljetty.com"
+    }
+  ],
+  "repositories": [
+    {
+      "type": "path",
+      "url": "submodules/rapdv",
+      "options": {
+        "symlink": true
+      }
+    }
+  ],
+  "require": {
+    "php": ">=8.1",
+    "rapdv/rapdv": "^2.0"
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5"
+  }
+}

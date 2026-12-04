@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="submodules/rapdv/server/testing/PhpUnitBootstrap.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache">
+  <testsuites>
+    <testsuite name="App">
+      <directory suffix="Test.php">server</directory>
+    </testsuite>
+    <testsuite name="RapDv">
+      <directory suffix="Test.php">submodules/rapdv/server</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>

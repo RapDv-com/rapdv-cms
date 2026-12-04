@@ -1,0 +1,8 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . "/submodules/rapdv/server/Boot.php";
+
+exit(RapDv\Boot::startCli(__DIR__, array_slice($argv, 1), static fn () => new App\App()));
