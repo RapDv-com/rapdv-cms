@@ -1909,7 +1909,7 @@
             "dist": {
                 "type": "path",
                 "url": "submodules/rapdv",
-                "reference": "36de0ac34bcc5577a4843399accdecfd2254d55c"
+                "reference": "12f0edb69eae50f94df5d0b0d3050f402ad2b58b"
             },
             "require": {
                 "ext-curl": "*",
@@ -1933,6 +1933,7 @@
             "autoload": {
                 "files": [
                     "server/ui/ButtonAjax.php",
+                    "server/ui/Card.php",
                     "server/ui/ClientLibraries.php",
                     "server/ui/CsrfField.php",
                     "server/ui/FlashMessages.php",
@@ -1949,6 +1950,7 @@
                     "server/ui/PageId.php",
                     "server/ui/Pagination.php",
                     "server/ui/Select.php",
+                    "server/ui/SocialTags.php",
                     "server/ui/SubmitForm.php",
                     "server/ui/Textarea.php"
                 ]
