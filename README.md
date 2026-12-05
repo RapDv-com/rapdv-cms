@@ -62,13 +62,6 @@ php rapdv test                   Runs tests with PHPUnit
 - `public/index.php` - Handles all HTTP requests
 - `submodules/rapdv` - RapDv framework
 
-### Coding style
-- Every file needs to have name in PascalCase and be a class. UI components are the exception: each one is a function with the name of its file.
-- All code should be written in an object-oriented way, and all functions should be methods of a class, except UI components
-- Write the HTML of a page in its own methods, next to its logic. Don't separate views from pages.
-- Don't use variables with single letter names, except for loop counters. Use descriptive names for variables and functions.
-- Don't use magic numbers, use constants with descriptive names instead.
-
 ---
 
 ### Creator
